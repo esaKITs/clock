@@ -1,0 +1,7 @@
+{
+  "name": "esakits-clock",
+  "version": "0.6.0",
+  "private": true,
+  "scripts": {"test": "node tests/browser.cjs && node tests/responsive.cjs && node tests/variants.cjs"},
+  "devDependencies": {"playwright": "1.62.0"}
+}

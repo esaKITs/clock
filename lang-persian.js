@@ -1,4 +1,0 @@
-const fa0=words('صفر|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|یازده|دوازده|سیزده|چهارده|پانزده|شانزده|هفده|هجده|نوزده');
-const far0=words('sefr|yek|do|se|chahâr|panj|shesh|haft|hasht|noh|dah|yâzdah|davâzdah|sizdah|chahârdah|pânzdah|shânzdah|hefdah|hejdah|nuzdah');
-const fa=number(fa0,words('بیست|سی|چهل|پنجاه'),' و '),far=number(far0,words('bist|si|chehel|panjâh'),' o ');
-CL.fa=(h,m)=>{let s='ساعت '+fa(h),r='sâ’at '+far(h);return [fmt(s+(m?' و '+fa(m)+' دقیقه':''),'',r+(m?' o '+far(m)+' daqiqe':'')),...(m===30?[fmt(s+' و نیم','',r+' o nim')]:m===45?[fmt('یک ربع به '+fa(N(h)),'','yek rob’ be '+far(N(h)))]:[])];};
