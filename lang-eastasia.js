@@ -1,0 +1,6 @@
+const zc=words('零|一|二|三|四|五|六|七|八|九'),zp=words('líng|yī|èr|sān|sì|wǔ|liù|qī|bā|jiǔ');
+const zn=(n,a,ten,sep='')=>n<10?a[n]:(n>=20?a[Math.floor(n/10)]+sep:'')+ten+(n%10?sep+a[n%10]:'');
+CL.zh=(h,m)=>{let x=h===2?'两':zn(h,zc,'十'),r=h===2?'liǎng':zn(h,zp,'shí',' '),base=x+'点',pr=r+' diǎn';let tr=s=>s.replaceAll('点','點').replaceAll('两','兩');let s=base+(m?(m<10?'零':'')+zn(m,zc,'十')+'分':''),p=pr+(m?' '+(m<10?'líng ':'')+zn(m,zp,'shí',' ')+' fēn':'');let o=[fmt(s,'',p,tr(s))];let q={15:['一刻','yī kè'],30:['半','bàn'],45:['三刻','sān kè']}[m];if(q)o.push(fmt(base+q[0],'',pr+' '+q[1],tr(base+q[0])));return o};
+const kh=words('한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열한|열두'),kr=words('han|du|se|ne|daseot|yeoseot|ilgop|yeodeol|ahop|yeol|yeolhan|yeoldu'),kc=words('영|일|이|삼|사|오|육|칠|팔|구'),kp=words('yeong|il|i|sam|sa|o|yuk|chil|pal|gu');
+const kn=n=>zn(n,kc,'십'),kroman=n=>{if(n<10)return kp[n];let x=(n>=20?kp[Math.floor(n/10)]:'')+'sip';return x+(n%10?kp[n%10]:'')};
+CL.ko=(h,m)=>{let s=kh[h-1]+' 시',r=kr[h-1]+' si';return [fmt(s+(m?' '+kn(m)+' 분':''),'',r+(m?' '+kroman(m)+' bun':'')),...(m===30?[fmt(s+' 반','',r+' ban')]:[])]};
