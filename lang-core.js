@@ -1,0 +1,27 @@
+window.ClockLang={};
+const CL=window.ClockLang;
+const words=s=>s.split('|');
+const fmt=(text,kana='',latin='',traditional='')=>({text,kana,latin,traditional});
+const N=(h)=>h%12+1;
+CL.ja=(h,m)=>{
+const hours=words('いち|に|さん|よ|ご|ろく|しち|はち|く|じゅう|じゅういち|じゅうに');
+const hr=words('ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū|jūichi|jūni');
+const u=words('|いっぷん|にふん|さんぷん|よんぷん|ごふん|ろっぷん|ななふん|はっぷん|きゅうふん');
+const ur=words('|ippun|nifun|sanpun|yonpun|gofun|roppun|nanafun|happun|kyūfun');
+const t=words('||に|さん|よん|ご'),tr=words('||ni|san|yon|go');
+const k=hours[h-1]+'じ',r=hr[h-1]+'ji',base=h+'時';
+let mm=m<10?u[m]:t[Math.floor(m/10)]+(m%10?'じゅう'+u[m%10]:'じゅっぷん');
+let mr=m<10?ur[m]:tr[Math.floor(m/10)]+(m%10?'jū'+ur[m%10]:'juppun');
+let out=[fmt(base+(m?m+'分':''),k+(m?' '+mm:''),r+(m?' '+mr:''))];
+if(m===30)out.push(fmt(base+'半',k+' はん',r+' han'));return out;
+};
+const number=(a,b,join)=>n=>n<a.length?a[n]:b[Math.floor(n/10)-2]+(n%10?join+a[n%10]:'');
+const en=number(words('zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen'),words('twenty|thirty|forty|fifty'),'-');
+CL.en=(h,m)=>[fmt(en(h)+(m?' '+(m<10?'oh ':'')+en(m):' o’clock')),...(m?[fmt(m===30?'half past '+en(h):m===15?'a quarter past '+en(h):m===45?'a quarter to '+en(N(h)):m<30?en(m)+' past '+en(h):en(60-m)+' to '+en(N(h)))]:[])];
+const de0=words('null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn'),de10=words('zwanzig|dreißig|vierzig|fünfzig');
+const de=n=>n<20?de0[n]:(n%10?(n%10===1?'ein':de0[n%10])+'und':'')+de10[Math.floor(n/10)-2];
+CL.de=(h,m)=>[fmt((h===1?'ein':de(h))+' Uhr'+(m?' '+de(m):'')),...(m?[fmt(m===30?'halb '+de(N(h)):m===15?'Viertel nach '+de(h):m===45?'Viertel vor '+de(N(h)):m<30?de(m)+' nach '+de(h):de(60-m)+' vor '+de(N(h)))]:[])];
+const fr0=words('zéro|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|dix-sept|dix-huit|dix-neuf'),fr10=words('vingt|trente|quarante|cinquante');
+const fr=n=>n<20?fr0[n]:fr10[Math.floor(n/10)-2]+(n%10===1?' et un':n%10?'-'+fr0[n%10]:'');
+const fh=h=>h===1?'une heure':fr(h)+' heures';
+CL.fr=(h,m)=>[fmt(fh(h)+(m?' '+fr(m):'')),...(m===15?[fmt(fh(h)+' et quart')]:m===30?[fmt(fh(h)+' et demie')]:m>30?[fmt(fh(N(h))+' moins '+(m===45?'le quart':fr(60-m)))]:[])];
